@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep consistent light neutral theme across configurations -->
+    <style name="Base.Theme.DeadlineTracker" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/indigo_primary</item>
+        <item name="colorOnPrimary">@color/indigo_on_primary</item>
+        <item name="colorPrimaryContainer">@color/indigo_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/indigo_on_primary_container</item>
+
+        <item name="android:colorBackground">@color/neutral_background</item>
+        <item name="colorSurface">@color/neutral_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/neutral_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/neutral_border</item>
+        <item name="colorError">@color/status_overdue</item>
+
+        <item name="android:statusBarColor">@color/neutral_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/neutral_background</item>
+    </style>
+</resources>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "164612011147",
+    "project_id": "deadlinetracker-7efc9",
+    "storage_bucket": "deadlinetracker-7efc9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:164612011147:android:e0175230850acc81e8d08e",
+        "android_client_info": {
+          "package_name": "com.example.deadlinetracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCB9uNTku2oi7sdeZyA6RUKvLtQOlpEyzo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

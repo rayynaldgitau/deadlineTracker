@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeadlineTracker</string>
+
+    <!-- Auth Common -->
+    <string name="email_label">University or personal email</string>
+    <string name="password_label">Password</string>
+    <string name="confirm_password_label">Confirm password</string>
+    <string name="full_name_label">Full name</string>
+
+    <!-- Login Screen -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to track your upcoming deadlines.</string>
+    <string name="login_button">Sign in</string>
+    <string name="login_no_account_prompt">New to DeadlineTracker?</string>
+    <string name="login_create_account_action">Create account</string>
+
+    <!-- Signup Screen -->
+    <string name="signup_title">Create account</string>
+    <string name="signup_subtitle">Start organizing your assignments and reminders.</string>
+    <string name="signup_button">Sign up</string>
+    <string name="signup_has_account_prompt">Already have an account?</string>
+    <string name="signup_sign_in_action">Sign in</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">My Deadlines</string>
+    <string name="add_assignment_fab">Add assignment</string>
+    <string name="empty_title">No assignments yet</string>
+    <string name="empty_subtitle">Tap + to add your first course deadline and get reminded on time.</string>
+    <string name="empty_filtered_title">No matching assignments</string>
+    <string name="empty_filtered_subtitle">Try clearing your search or switching the active filter.</string>
+    <string name="more_options">Assignment options</string>
+    <string name="search_hint">Search title or course…</string>
+
+    <!-- Options & Popup Menus -->
+    <string name="menu_search">Search</string>
+    <string name="menu_filter">Filter</string>
+    <string name="menu_stats">Statistics</string>
+    <string name="menu_profile">Profile</string>
+    <string name="menu_logout">Sign out</string>
+    <string name="filter_dialog_title">Filter assignments</string>
+    <string name="filter_all">All assignments</string>
+    <string name="filter_pending">Pending only</string>
+    <string name="filter_done">Completed only</string>
+    <string name="filter_overdue">Overdue only</string>
+    <string name="filter_high_priority">High priority</string>
+    <string name="popup_edit">Edit</string>
+    <string name="popup_mark_done">Mark done</string>
+    <string name="popup_mark_pending">Mark pending</string>
+    <string name="popup_delete">Delete</string>
+
+    <!-- Assignment Status & Priority -->
+    <string name="status_done">Done</string>
+    <string name="status_overdue">Overdue</string>
+    <string name="status_due_soon">Due soon</string>
+    <string name="status_upcoming">Upcoming</string>
+    <string name="priority_low">Low</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_high">High</string>
+    <string name="priority_badge_format">%1$s priority</string>
+
+    <!-- Add / Edit Assignment Screen -->
+    <string name="add_assignment_title">New Assignment</string>
+    <string name="edit_assignment_title">Edit Assignment</string>
+    <string name="assignment_title_label">Assignment title</string>
+    <string name="assignment_course_label">Course code or name</string>
+    <string name="assignment_description_label">Notes or requirements (optional)</string>
+    <string name="assignment_due_date_label">Due date</string>
+    <string name="assignment_due_time_label">Due time</string>
+    <string name="assignment_priority_label">Priority</string>
+    <string name="save_assignment_button">Save assignment</string>
+    <string name="delete_assignment_button">Delete assignment</string>
+    <string name="delete_confirm_title">Delete assignment?</string>
+    <string name="delete_confirm_message">This will permanently remove \"%1$s\" and cancel its reminder.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="msg_assignment_saved">Assignment saved.</string>
+    <string name="msg_assignment_deleted">Assignment deleted.</string>
+    <string name="msg_marked_done">Marked as done.</string>
+    <string name="msg_marked_pending">Marked as pending.</string>
+
+    <!-- Stats Screen -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_completion_title">Overall Progress</string>
+    <string name="stats_completion_subtitle">%1$d of %2$d assignments completed</string>
+    <string name="stats_total_label">Total</string>
+    <string name="stats_pending_label">Pending</string>
+    <string name="stats_done_label">Completed</string>
+    <string name="stats_overdue_label">Overdue</string>
+    <string name="stats_due_soon_label">Due within 48h</string>
+    <string name="stats_high_priority_label">High priority pending</string>
+
+    <!-- Profile Screen -->
+    <string name="profile_title">Student Profile</string>
+    <string name="profile_default_name">Student</string>
+    <string name="profile_email_heading">Email</string>
+    <string name="profile_uid_heading">User ID</string>
+    <string name="profile_notifications_heading">Deadline Reminders</string>
+    <string name="profile_notifications_summary">Scheduled 1 hour before each pending deadline.</string>
+    <string name="logout_button">Sign out</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Deadline Reminders</string>
+    <string name="notification_channel_description">Alerts sent before an assignment deadline.</string>
+    <string name="notification_title_format">Deadline in 1 hour: %1$s</string>
+    <string name="notification_body_format">%1$s is due soon. Open DeadlineTracker to review.</string>
+    <string name="notification_body_no_course">Your assignment is due soon. Open DeadlineTracker to review.</string>
+
+    <!-- Validation & Error Messages -->
+    <string name="error_name_required">Please enter your full name.</string>
+    <string name="error_email_required">Please enter your email address.</string>
+    <string name="error_email_invalid">Please enter a valid email address.</string>
+    <string name="error_password_required">Please enter a password.</string>
+    <string name="error_password_short">Password must be at least 6 characters.</string>
+    <string name="error_confirm_password_required">Please confirm your password.</string>
+    <string name="error_passwords_mismatch">Passwords do not match.</string>
+    <string name="error_title_required">Please enter an assignment title.</string>
+    <string name="error_course_required">Please enter a course name or code.</string>
+    <string name="error_due_date_required">Please choose a due date and time.</string>
+    <string name="error_auth_generic">Authentication failed. Please check your details and try again.</string>
+    <string name="error_auth_invalid_credentials">Incorrect email or password.</string>
+    <string name="error_auth_email_in_use">An account with this email already exists.</string>
+    <string name="error_auth_network">Network error. Please check your internet connection.</string>
+    <string name="error_auth_too_many_requests">Too many attempts. Please wait a moment and try again.</string>
+    <string name="error_firestore_load">Could not load assignments. Please try again.</string>
+    <string name="error_firestore_save">Could not save assignment. Please try again.</string>
+    <string name="error_firestore_delete">Could not delete assignment. Please try again.</string>
+</resources>

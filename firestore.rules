@@ -1,0 +1,137 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: assignments
+    // Document ID: {assignmentId} (auto-generated or client-assigned)
+    // Fields:
+    //   - userId: string (required, immutable, must match request.auth.uid, 1..128 chars)
+    //   - title: string (required, 1..200 chars)
+    //   - course: string (required, 1..100 chars)
+    //   - description: string (required, 0..2000 chars)
+    //   - dueAtMillis: number (required, > 0)
+    //   - priority: string (required, one of ['LOW', 'MEDIUM', 'HIGH'])
+    //   - done: bool (required)
+    //   - createdAtMillis: number (required, immutable, > 0)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user matches the given userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the authenticated user owns the existing document
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.userId;
+    }
+
+    // Verify userId matches the authenticated user on create
+    function userIdUnchanged() {
+      return !('userId' in request.resource.data) ||
+        request.resource.data.userId == request.auth.uid;
+    }
+
+    // Ensure userId is not modified on update
+    function userIdNotModified() {
+      return !('userId' in request.resource.data) ||
+        request.resource.data.userId == resource.data.userId;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string type and length bounds
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate that a numeric field is positive (> 0)
+    function isPositive(field) {
+      return request.resource.data[field] is number &&
+        request.resource.data[field] > 0;
+    }
+
+    // Ensure immutable fields are not modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidAssignment(data) {
+      let requiredFields = [
+        'userId',
+        'title',
+        'course',
+        'description',
+        'dueAtMillis',
+        'priority',
+        'done',
+        'createdAtMillis'
+      ];
+
+      return hasRequiredFields(requiredFields) &&
+        hasOnlyAllowedFields(requiredFields) &&
+        validStringLength('userId', 1, 128) &&
+        validStringLength('title', 1, 200) &&
+        validStringLength('course', 1, 100) &&
+        validStringLength('description', 0, 2000) &&
+        isPositive('dueAtMillis') &&
+        data.priority is string &&
+        data.priority in ['LOW', 'MEDIUM', 'HIGH'] &&
+        data.done is bool &&
+        isPositive('createdAtMillis');
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /assignments/{assignmentId} {
+      allow read: if isDocOwner();
+
+      allow create: if isAuthenticated() &&
+        isOwner(request.resource.data.userId) &&
+        userIdUnchanged() &&
+        isValidAssignment(request.resource.data);
+
+      allow update: if isDocOwner() &&
+        userIdNotModified() &&
+        areImmutableFieldsUnchanged(['userId', 'createdAtMillis']) &&
+        isValidAssignment(request.resource.data);
+
+      allow delete: if isDocOwner();
+    }
+
+    // Default deny all other collections and documents
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

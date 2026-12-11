@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Indigo Palette -->
+    <color name="indigo_primary">#4F46E5</color>
+    <color name="indigo_primary_dark">#4338CA</color>
+    <color name="indigo_primary_container">#EEF2FF</color>
+    <color name="indigo_on_primary">#FFFFFF</color>
+    <color name="indigo_on_primary_container">#312E81</color>
+
+    <!-- Light Neutral Surfaces & Text -->
+    <color name="neutral_background">#F8FAFC</color>
+    <color name="neutral_surface">#FFFFFF</color>
+    <color name="neutral_surface_variant">#F1F5F9</color>
+    <color name="neutral_border">#E2E8F0</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_muted">#64748B</color>
+
+    <!-- Semantic Status Colors -->
+    <color name="status_overdue">#DC2626</color>
+    <color name="status_overdue_bg">#FEE2E2</color>
+    <color name="status_due_soon">#D97706</color>
+    <color name="status_due_soon_bg">#FEF3C7</color>
+    <color name="status_done">#16A34A</color>
+    <color name="status_done_bg">#DCFCE7</color>
+
+    <!-- Base Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
